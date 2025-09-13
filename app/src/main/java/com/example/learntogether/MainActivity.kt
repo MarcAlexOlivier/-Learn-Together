@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,15 +34,16 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    GreetingImage()
+                    LearnTogetherInterface()
                 }
             }
         }
     }
 }
 
+@Preview(showBackground = true)
 @Composable
-fun GreetingImage() {
+fun LearnTogetherInterface() {
     val image = painterResource(R.drawable.bg_compose_background)
     Column(
         modifier = Modifier
@@ -54,8 +54,7 @@ fun GreetingImage() {
         Image (
         painter = image,
         contentDescription = null,
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
         )
         Text(
         text = stringResource(R.string.title_compose_tutorial),
@@ -72,13 +71,5 @@ fun GreetingImage() {
             textAlign = TextAlign.Justify,
             modifier = Modifier.padding(16.dp)
         )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LearnTogetherTheme {
-        GreetingImage()
     }
 }
